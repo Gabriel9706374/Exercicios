@@ -1,4 +1,5 @@
 import ExemploCondicional from '@/components/ExemploCondicional';
+import ExemploFlatList2 from '@/components/ExemploFlatList2';
 import ExemploTextInput1 from '@/components/ExemploTextInput1';
 import { useState } from 'react';
 import { Keyboard, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -19,6 +20,7 @@ import ExemploView from '../exemplos/ExemploView';
 
 // Cada exemplo tem export default e pode ser importado/instanciado isoladamente.
 const EXEMPLOS = [
+  { nome: 'Exemplo FlatList2', Componente: ExemploFlatList2 },
   { nome: 'Exemplo TextInput', Componente: ExemploTextInput1 },
   { nome: 'Exemplo Condicional', Componente: ExemploCondicional },
   { nome: 'Text', Componente: ExemploText },

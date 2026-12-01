@@ -1,5 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Button, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function Index() {
   const [nome, setNome] = useState('');
@@ -16,51 +17,63 @@ export default function Index() {
     }
   }
 
-  // const router = useRouter();
+  const router = useRouter();
 
-  // function navegarExercicios(){
-  //   router.navigate('/exercicios')
-  // }
+  function navegarExercicios(){
+    router.navigate('/exercicios')
+  }
 
-  // function navegarExemplos(){
-  //   router.navigate('/exemplos')
-  // }
+  function navegarExemplos(){
+    router.navigate('/exemplos')
+  }
+
+  function navegarAvaliacao(){
+    router.navigate('/Avaliacao1')
+  }
 
   return (
-    // <View style={styles.tela}>
-    //   <View>
-    //     <Text style={styles.titulo}>Aplicativo da Aula de Dispositivos Móveis</Text>
-    //   </View>
-    //   <View style={styles.corpo}>
-    //     <Pressable
-    //       onPress={navegarExercicios}>
-    //       <View style={styles.botao}>
-    //         <Text style={styles.texto_botao}>Exercícios</Text>
-    //       </View>
-    //     </Pressable>
+    <View style={styles.tela}>
+      <View>
+        <Text style={styles.titulo}>Aplicativo da Aula de Dispositivos Móveis</Text>
+      </View>
+      <View style={styles.corpo}>
+        <Pressable
+          onPress={navegarExercicios}>
+          <View style={styles.botao}>
+            <Text style={styles.texto_botao}>Exercícios</Text>
+          </View>
+        </Pressable>
 
-    //     <Pressable
-    //       onPress={navegarExemplos}>
-    //       <View style={styles.botao}>
-    //         <Text style={styles.texto_botao}>Exemplos</Text>
-    //       </View>
-    //     </Pressable>
-    //   </View>
-    // </View>
+        <Pressable
+          onPress={navegarExemplos}>
+          <View style={styles.botao}>
+            <Text style={styles.texto_botao}>Exemplos</Text>
+          </View>
+        </Pressable>
 
-    <View>
-      <Text style={styles.titulo}>Nome:</Text>
-      <TextInput style={styles.campo_texto} value={nome} onChangeText={setNome}/>
-      <Text style={styles.titulo}>E-Mail:</Text>
-      <TextInput style={styles.campo_texto} autoComplete='email' keyboardType='email-address' value={email} onChangeText={setEmail}/>
-      <Text style={styles.titulo}>Senha:</Text>
-      <TextInput style={styles.campo_texto} secureTextEntry={!ativado} value={senha} onChangeText={setSenha}/>
-      <Text style={styles.titulo}>Confirmar Senha:</Text>
-      <TextInput style={styles.campo_texto} secureTextEntry={!ativado} value={confirmarSenha} onChangeText={setConfirmarSenha}/>
-      <Text>Mostrar senha:</Text>
-      <Switch value={ativado} onValueChange={(selecionado) => setAtivado(selecionado)}/>
-      <Button title='Cadastrar' onPress={Cadastro} disabled={senha.length < 6}/>
+        {/* <Pressable
+          onPress={navegarAvaliacao}>
+          <View style={styles.botao}>
+            <Text style={styles.texto_botao}>Avaliação 1</Text>
+          </View>
+        </Pressable> */}
+        
+      </View>
     </View>
+
+    // <View>
+    //   <Text style={styles.titulo}>Nome:</Text>
+    //   <TextInput style={styles.campo_texto} value={nome} onChangeText={setNome}/>
+    //   <Text style={styles.titulo}>E-Mail:</Text>
+    //   <TextInput style={styles.campo_texto} autoComplete='email' keyboardType='email-address' value={email} onChangeText={setEmail}/>
+    //   <Text style={styles.titulo}>Senha:</Text>
+    //   <TextInput style={styles.campo_texto} secureTextEntry={!ativado} value={senha} onChangeText={setSenha}/>
+    //   <Text style={styles.titulo}>Confirmar Senha:</Text>
+    //   <TextInput style={styles.campo_texto} secureTextEntry={!ativado} value={confirmarSenha} onChangeText={setConfirmarSenha}/>
+    //   <Text>Mostrar senha:</Text>
+    //   <Switch value={ativado} onValueChange={(selecionado) => setAtivado(selecionado)}/>
+    //   <Button title='Cadastrar' onPress={Cadastro} disabled={senha.length < 6}/>
+    // </View>
   );
 }
 
@@ -94,5 +107,5 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 20
   },
-  campo_texto:{ borderWidth: 2, borderColor: '#727272', borderRadius: 5 }
+  campo_texto:{ borderWidth: 2, borderColor: '#727272', borderRadius: 5 },
 })
